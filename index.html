@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hardik Singh — Profile</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: light;
+      --page: #eef2f7;
+      --card: rgba(255, 255, 255, 0.72);
+      --ink: #18181b;
+      --muted: #52525b;
+      --soft: #71717a;
+      --line: rgba(166, 124, 46, 0.28);
+      --pill: rgba(255, 255, 255, 0.56);
+      --pill-hover: rgba(255, 255, 255, 0.84);
+      --drawer-bg: rgba(255, 255, 255, 0.34);
+      --accent: #2563eb;
+      --shadow: 0 22px 60px rgba(24, 24, 27, 0.14);
+      --specular: rgba(255, 255, 255, 0.92);
+      --sheen: rgba(255, 255, 255, 0.3);
+      --gold-hi: #f5e2a8;
+      --gold-mid: #b98b32;
+      --gold-lo: #7a5514;
+      --gold-rail: linear-gradient(90deg, transparent, #c79a3e 18%, #f3df9e 50%, #c79a3e 82%, transparent);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #090b12;
+      --card: rgba(20, 20, 26, 0.78);
+      --ink: #fafafa;
+      --muted: #d4d4d8;
+      --soft: #a1a1aa;
+      --line: rgba(212, 175, 90, 0.24);
+      --pill: rgba(39, 39, 44, 0.68);
+      --pill-hover: rgba(54, 54, 62, 0.84);
+      --drawer-bg: rgba(255, 255, 255, 0.04);
+      --accent: #93c5fd;
+      --shadow: 0 26px 72px rgba(0, 0, 0, 0.55);
+      --specular: rgba(255, 232, 172, 0.26);
+      --sheen: rgba(255, 224, 150, 0.09);
+      --gold-hi: #fae8b4;
+      --gold-mid: #c89d47;
+      --gold-lo: #6f4e16;
+      --gold-rail: linear-gradient(90deg, transparent, #8b6520 15%, #f6e1a0 50%, #8b6520 85%, transparent);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      position: relative;
+      isolation: isolate;
+      overflow-x: hidden;
+      background: var(--page);
+      color: var(--ink);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(74px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    body::before {
+      background: radial-gradient(circle, #b8ccff 0%, rgba(212, 175, 90, 0.24) 45%, transparent 72%);
+      top: 8%;
+      left: calc(50% - 360px);
+    }
+
+    body::after {
+      background: radial-gradient(circle, #a5f3fc 0%, rgba(147, 197, 253, 0.3) 45%, transparent 72%);
+      bottom: 4%;
+      right: calc(50% - 360px);
+    }
+
+    [data-theme="dark"] body::before {
+      opacity: 0.24;
+      background: radial-gradient(circle, #4f46e5 0%, rgba(200, 157, 71, 0.22) 48%, transparent 74%);
+    }
+
+    [data-theme="dark"] body::after {
+      opacity: 0.2;
+      background: radial-gradient(circle, #0891b2 0%, rgba(37, 99, 235, 0.26) 45%, transparent 72%);
+    }
+
+    .card {
+      --rx: 0deg;
+      --ry: 0deg;
+      --mx: 50%;
+      --my: 15%;
+      position: relative;
+      width: min(100%, 396px);
+      filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.24));
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out;
+    }
+
+    .card-surface {
+      position: relative;
+      isolation: isolate;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 22px 24px 21px;
+      clip-path: polygon(
+        16px 0,
+        calc(100% - 16px) 0,
+        100% 16px,
+        100% calc(100% - 16px),
+        calc(100% - 16px) 100%,
+        16px 100%,
+        0 calc(100% - 16px),
+        0 16px
+      );
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .card-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(240px circle at var(--mx) var(--my), var(--sheen), transparent 72%);
+      z-index: -1;
+    }
+
+    /* Segmented metallic rails along top and bottom edges */
+    .rail {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      height: 3px;
+      pointer-events: none;
+      z-index: 3;
+      background: var(--gold-rail);
+      border-radius: 999px;
+    }
+
+    .rail-top {
+      top: -1px;
+    }
+
+    .rail-bottom {
+      bottom: -1px;
+    }
+
+    .rail::before,
+    .rail::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 26%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi), var(--gold-mid));
+      clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 100%, 0 100%);
+    }
+
+    .rail::before {
+      left: 14%;
+    }
+
+    .rail::after {
+      right: 14%;
+    }
+
+    /* Ornate metallic corner brackets */
+    .corner {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .corner-tl { top: -5px; left: -5px; }
+    .corner-tr { top: -5px; right: -5px; transform: scaleX(-1); }
+    .corner-bl { bottom: -5px; left: -5px; transform: scaleY(-1); }
+    .corner-br { bottom: -5px; right: -5px; transform: scale(-1); }
+
+    /* Header row: identity + actions aligned on the same row */
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+
+    .edit-toggle {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+    }
+
+    .edit-toggle svg {
+      width: 13px;
+      height: 13px;
+      flex: none;
+    }
+
+    .edit-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-bottom: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-bottom 0.28s ease;
+    }
+
+    .edit-wrap[data-open="true"] {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 16px;
+    }
+
+    .edit-inner {
+      overflow: hidden;
+    }
+
+    .edit-panel {
+      padding: 13px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--drawer-bg);
+    }
+
+    .edit-panel label {
+      display: grid;
+      gap: 4px;
+      color: var(--soft);
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .edit-panel label.full {
+      grid-column: 1 / -1;
+    }
+
+    .edit-panel input,
+    .edit-panel textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 450;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ink);
+      background: var(--pill);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 8px;
+      resize: vertical;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .edit-panel input:focus-visible,
+    .edit-panel textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .edit-footer {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .edit-hint {
+      font-size: 10.5px;
+      color: var(--soft);
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--pill);
+      border: 1px solid var(--line);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      color: var(--soft);
+      font-weight: 650;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin: 0 0 3px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -0.045em;
+      line-height: 1.14;
+      font-weight: 700;
+    }
+
+    .role {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .icon-button,
+    .button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--pill);
+      color: var(--ink);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-button:hover,
+    .button:hover {
+      background: var(--pill-hover);
+    }
+
+    .icon-button:active,
+    .button:active {
+      transform: scale(0.97);
+    }
+
+    .icon-button {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .bio {
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: var(--muted);
+      margin: 0 0 17px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--soft);
+      font-weight: 650;
+      margin: 0 0 8px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 17px;
+    }
+
+    .skill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--pill);
+      color: var(--ink);
+      padding: 5.5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 560;
+      letter-spacing: -0.01em;
+    }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    .email {
+      min-width: 0;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .email:hover {
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .button svg {
+      width: 13px;
+      height: 13px;
+      flex: none;
+    }
+
+    .project {
+      margin-top: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--drawer-bg);
+    }
+
+    .project-trigger {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 620;
+      letter-spacing: -0.01em;
+      padding: 10.5px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .chevron {
+      color: var(--soft);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: inline-flex;
+    }
+
+    .project[data-open="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .project-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .project[data-open="true"] .project-drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .project-inner {
+      overflow: hidden;
+    }
+
+    .project-list {
+      margin: 0;
+      padding: 0 14px 12px 28px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.52;
+      display: grid;
+      gap: 5px;
+    }
+
+    .focusable:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 400px) {
+      body {
+        padding: 18px;
+      }
+
+      .card-surface {
+        padding: 20px 18px 19px;
+      }
+
+      .identity {
+        gap: 11px;
+      }
+
+      .contact {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .card {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <!-- Ornate metallic corner brackets -->
+    <svg class="corner corner-tl" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold-grad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="var(--gold-hi)"/>
+          <stop offset="48%" stop-color="var(--gold-mid)"/>
+          <stop offset="100%" stop-color="var(--gold-lo)"/>
+        </linearGradient>
+      </defs>
+      <path d="M2 34V18L18 2H34L28 7H20L7 20V28L2 34Z" fill="url(#gold-grad)"/>
+      <path d="M6 25L12 19L19 12L25 6" stroke="var(--gold-hi)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M0 15L15 0L12 8L8 12L0 15Z" fill="var(--gold-hi)"/>
+    </svg>
+    <svg class="corner corner-tr" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <path d="M2 34V18L18 2H34L28 7H20L7 20V28L2 34Z" fill="url(#gold-grad)"/>
+      <path d="M6 25L12 19L19 12L25 6" stroke="var(--gold-hi)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M0 15L15 0L12 8L8 12L0 15Z" fill="var(--gold-hi)"/>
+    </svg>
+    <svg class="corner corner-bl" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <path d="M2 34V18L18 2H34L28 7H20L7 20V28L2 34Z" fill="url(#gold-grad)"/>
+      <path d="M6 25L12 19L19 12L25 6" stroke="var(--gold-hi)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M0 15L15 0L12 8L8 12L0 15Z" fill="var(--gold-hi)"/>
+    </svg>
+    <svg class="corner corner-br" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <path d="M2 34V18L18 2H34L28 7H20L7 20V28L2 34Z" fill="url(#gold-grad)"/>
+      <path d="M6 25L12 19L19 12L25 6" stroke="var(--gold-hi)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M0 15L15 0L12 8L8 12L0 15Z" fill="var(--gold-hi)"/>
+    </svg>
+
+    <span class="rail rail-top" aria-hidden="true"></span>
+    <span class="rail rail-bottom" aria-hidden="true"></span>
+
+    <div class="card-surface">
+      <header class="header-row">
+        <div class="identity">
+          <div class="avatar" aria-hidden="true">HS</div>
+          <div>
+            <p class="eyebrow">Personal profile</p>
+            <h1 id="name">Hardik Singh</h1>
+            <p class="role">Software Development Engineer</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="button focusable edit-toggle" id="edit-toggle" type="button" aria-expanded="false" aria-controls="edit-wrap">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M11.6 2.4a1.4 1.4 0 0 1 2 2L5.5 12.5 2.5 13.5l1-3L11.6 2.4Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+            </svg>
+            <span>Edit</span>
+          </button>
+          <button class="icon-button focusable" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <span aria-hidden="true" id="theme-icon">&#9790;</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="edit-wrap" id="edit-wrap" data-open="false">
+        <div class="edit-inner">
+          <form id="edit-panel" class="edit-panel" novalidate>
+            <label>Name<input name="name" autocomplete="name" maxlength="48"></label>
+            <label>Role<input name="role" maxlength="56"></label>
+            <label class="full">Bio<textarea name="bio" rows="2" maxlength="160"></textarea></label>
+            <label>Skill 1<input name="skill1" maxlength="32"></label>
+            <label>Skill 2<input name="skill2" maxlength="32"></label>
+            <label>Skill 3<input name="skill3" maxlength="32"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="64"></label>
+            <div class="edit-footer">
+              <span class="edit-hint">Saved automatically</span>
+              <button class="button focusable" type="button" id="reset-profile">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <p class="bio">
+        I build reliable web applications and thoughtful APIs.<br>
+        Focused on dependable, database-backed systems.
+      </p>
+
+      <section aria-labelledby="skills-title">
+        <h2 class="section-label" id="skills-title">Technical skills</h2>
+        <div class="skills">
+          <span class="skill">TypeScript &amp; Next.js</span>
+          <span class="skill">Node.js &amp; REST APIs</span>
+          <span class="skill">PostgreSQL &amp; Prisma</span>
+        </div>
+      </section>
+
+      <div class="contact">
+        <a class="email focusable" href="mailto:hardiksingh.codes@gmail.com">hardiksingh.codes@gmail.com</a>
+        <div class="actions">
+          <button id="copy-button" class="button focusable" type="button" aria-label="Copy email address">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="5.25" y="5.25" width="8" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v7A1.5 1.5 0 0 0 3 11.5h.5" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <span>Copy</span>
+          </button>
+          <button id="save-jpg" class="button focusable" type="button" aria-label="Save profile card as JPG">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.25v7.5m0 0 2.75-2.75M8 9.75 5.25 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2.5 11.25v1.5A1.25 1.25 0 0 0 3.75 14h8.5a1.25 1.25 0 0 0 1.25-1.25v-1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span>Save JPG</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="project" id="project-section" data-open="false" aria-labelledby="project-toggle">
+        <button class="project-trigger focusable" id="project-toggle" type="button" aria-expanded="false" aria-controls="project-drawer">
+          <span>Recent Project</span>
+          <span class="chevron" aria-hidden="true">&#8964;</span>
+        </button>
+        <div class="project-drawer" id="project-drawer">
+          <div class="project-inner">
+            <ul class="project-list">
+              <li>Full-stack Next.js app for property and resident workflows.</li>
+              <li>PostgreSQL-backed schema with atomic bed allocation locks.</li>
+              <li>Typed Prisma queries and idempotent billing APIs.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <span class="sr-only" id="live-status" role="status" aria-live="polite"></span>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const icon = document.getElementById('theme-icon');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+    let savedTheme;
+    try {
+      savedTheme = localStorage.getItem('profile-theme');
+    } catch {}
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      icon.textContent = theme === 'dark' ? '\u2600' : '\u263E';
+      toggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+      try {
+        localStorage.setItem('profile-theme', theme);
+      } catch {}
+    }
+
+    setTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (systemTheme.matches ? 'dark' : 'light'));
+    toggle.addEventListener('click', () => {
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    const card = document.querySelector('.card');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty('--rx', `${(0.5 - y) * 5}deg`);
+        card.style.setProperty('--ry', `${(x - 0.5) * 6}deg`);
+        card.style.setProperty('--mx', `${x * 100}%`);
+        card.style.setProperty('--my', `${y * 100}%`);
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '15%');
+      });
+    }
+
+    const projectSection = document.getElementById('project-section');
+    const projectToggle = document.getElementById('project-toggle');
+    projectToggle.addEventListener('click', () => {
+      const nextOpen = projectSection.dataset.open !== 'true';
+      projectSection.dataset.open = String(nextOpen);
+      projectToggle.setAttribute('aria-expanded', String(nextOpen));
+    });
+
+    const defaults = {
+      name: 'Hardik Singh',
+      role: 'Software Development Engineer',
+      bio: 'I build reliable web applications and thoughtful APIs.\nFocused on dependable, database-backed systems.',
+      skills: ['TypeScript & Next.js', 'Node.js & REST APIs', 'PostgreSQL & Prisma'],
+      email: 'hardiksingh.codes@gmail.com'
+    };
+
+    let profile = { ...defaults, skills: [...defaults.skills] };
+    try {
+      const stored = JSON.parse(localStorage.getItem('profile-details') || '{}');
+      if (stored && typeof stored === 'object') {
+        profile = {
+          ...defaults,
+          ...stored,
+          skills: Array.isArray(stored.skills) && stored.skills.length === 3 ? stored.skills : [...defaults.skills]
+        };
+      }
+    } catch {}
+
+    const editWrap = document.getElementById('edit-wrap');
+    const editBtn = document.getElementById('edit-toggle');
+    const editForm = document.getElementById('edit-panel');
+    const resetBtn = document.getElementById('reset-profile');
+    const nameEl = document.getElementById('name');
+    const avatarEl = document.querySelector('.avatar');
+    const roleEl = document.querySelector('.role');
+    const bioEl = document.querySelector('.bio');
+    const skillEls = [...document.querySelectorAll('.skill')];
+    const emailEl = document.querySelector('.email');
+
+    function getInitials(name) {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'HS';
+      return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderProfile() {
+      nameEl.textContent = profile.name;
+      avatarEl.textContent = getInitials(profile.name);
+      roleEl.textContent = profile.role;
+      bioEl.innerHTML = profile.bio.split(/\n/).map(escapeHtml).join('<br>');
+      skillEls.forEach((el, i) => {
+        el.textContent = profile.skills[i] || defaults.skills[i];
+      });
+      emailEl.textContent = profile.email;
+      emailEl.href = `mailto:${profile.email}`;
+
+      editForm.elements.name.value = profile.name;
+      editForm.elements.role.value = profile.role;
+      editForm.elements.bio.value = profile.bio;
+      editForm.elements.skill1.value = profile.skills[0];
+      editForm.elements.skill2.value = profile.skills[1];
+      editForm.elements.skill3.value = profile.skills[2];
+      editForm.elements.email.value = profile.email;
+    }
+
+    renderProfile();
+
+    editBtn.addEventListener('click', () => {
+      const nextOpen = editWrap.dataset.open !== 'true';
+      editWrap.dataset.open = String(nextOpen);
+      editBtn.setAttribute('aria-expanded', String(nextOpen));
+      editBtn.querySelector('span').textContent = nextOpen ? 'Done' : 'Edit';
+    });
+
+    editForm.addEventListener('input', () => {
+      profile = {
+        name: editForm.elements.name.value.trim() || defaults.name,
+        role: editForm.elements.role.value.trim() || defaults.role,
+        bio: editForm.elements.bio.value || defaults.bio,
+        skills: [
+          editForm.elements.skill1.value.trim() || defaults.skills[0],
+          editForm.elements.skill2.value.trim() || defaults.skills[1],
+          editForm.elements.skill3.value.trim() || defaults.skills[2]
+        ],
+        email: editForm.elements.email.value.trim() || defaults.email
+      };
+      try {
+        localStorage.setItem('profile-details', JSON.stringify(profile));
+      } catch {}
+      nameEl.textContent = profile.name;
+      avatarEl.textContent = getInitials(profile.name);
+      roleEl.textContent = profile.role;
+      bioEl.innerHTML = profile.bio.split(/\n/).map(escapeHtml).join('<br>');
+      skillEls.forEach((el, i) => {
+        el.textContent = profile.skills[i];
+      });
+      emailEl.textContent = profile.email;
+      emailEl.href = `mailto:${profile.email}`;
+    });
+
+    editForm.addEventListener('submit', (e) => e.preventDefault());
+
+    resetBtn.addEventListener('click', () => {
+      profile = { ...defaults, skills: [...defaults.skills] };
+      try {
+        localStorage.removeItem('profile-details');
+      } catch {}
+      renderProfile();
+      liveStatus.textContent = 'Profile reset to defaults.';
+    });
+
+    const copyButton = document.getElementById('copy-button');
+    const liveStatus = document.getElementById('live-status');
+    let copyTimer;
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(profile.email);
+        copyButton.querySelector('span').textContent = 'Copied!';
+        copyButton.setAttribute('aria-label', 'Email address copied');
+        liveStatus.textContent = 'Email copied to clipboard.';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyButton.querySelector('span').textContent = 'Copy';
+          copyButton.setAttribute('aria-label', 'Copy email address');
+          liveStatus.textContent = '';
+        }, 1800);
+      } catch {
+        liveStatus.textContent = 'Could not copy automatically. Select the email address to copy it.';
+      }
+    });
+
+    const saveButton = document.getElementById('save-jpg');
+    let saveTimer;
+
+    function drawWrappedLines(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(/\s+/);
+      let line = '';
+      let currentY = y;
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, currentY);
+          line = word;
+          currentY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, currentY);
+      }
+      return currentY + lineHeight;
+    }
+
+    function drawCornerBracket(ctx, x, y, sx, sy, goldHi, goldMid, goldLo) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(sx, sy);
+
+      const g = ctx.createLinearGradient(0, 0, 40, 40);
+      g.addColorStop(0, goldHi);
+      g.addColorStop(0.5, goldMid);
+      g.addColorStop(1, goldLo);
+
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(2, 34);
+      ctx.lineTo(2, 18);
+      ctx.lineTo(18, 2);
+      ctx.lineTo(34, 2);
+      ctx.lineTo(28, 7);
+      ctx.lineTo(20, 7);
+      ctx.lineTo(7, 20);
+      ctx.lineTo(7, 28);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = goldHi;
+      ctx.beginPath();
+      ctx.moveTo(0, 15);
+      ctx.lineTo(15, 0);
+      ctx.lineTo(12, 8);
+      ctx.lineTo(8, 12);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    saveButton.addEventListener('click', () => {
+      const dark = root.dataset.theme === 'dark';
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const scale = 2;
+      const cardW = 396;
+      const pad = 36;
+      const w = cardW + pad * 2;
+      const ch = 368;
+      const h = ch + pad * 2;
+
+      canvas.width = w * scale;
+      canvas.height = h * scale;
+      ctx.scale(scale, scale);
+
+      const t = dark
+        ? {
+            page: '#090b12',
+            glow1: 'rgba(79, 70, 229, 0.28)',
+            glow2: 'rgba(8, 145, 178, 0.22)',
+            card: 'rgba(20, 20, 26, 0.90)',
+            line: 'rgba(212, 175, 90, 0.26)',
+            pill: 'rgba(39, 39, 44, 0.75)',
+            drawer: 'rgba(255, 255, 255, 0.04)',
+            ink: '#fafafa',
+            muted: '#d4d4d8',
+            soft: '#a1a1aa',
+            goldHi: '#fae8b4',
+            goldMid: '#c89d47',
+            goldLo: '#6f4e16',
+            shadow: 'rgba(0, 0, 0, 0.5)'
+          }
+        : {
+            page: '#eef2f7',
+            glow1: 'rgba(184, 204, 255, 0.62)',
+            glow2: 'rgba(165, 243, 252, 0.55)',
+            card: 'rgba(255, 255, 255, 0.86)',
+            line: 'rgba(166, 124, 46, 0.28)',
+            pill: 'rgba(255, 255, 255, 0.75)',
+            drawer: 'rgba(255, 255, 255, 0.36)',
+            ink: '#18181b',
+            muted: '#52525b',
+            soft: '#71717a',
+            goldHi: '#f5e2a8',
+            goldMid: '#b98b32',
+            goldLo: '#7a5514',
+            shadow: 'rgba(24, 24, 27, 0.14)'
+          };
+
+      ctx.fillStyle = t.page;
+      ctx.fillRect(0, 0, w, h);
+
+      const g1 = ctx.createRadialGradient(88, 90, 10, 88, 90, 220);
+      g1.addColorStop(0, t.glow1);
+      g1.addColorStop(1, 'transparent');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, w, h);
+
+      const g2 = ctx.createRadialGradient(w - 88, h - 80, 10, w - 88, h - 80, 220);
+      g2.addColorStop(0, t.glow2);
+      g2.addColorStop(1, 'transparent');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = pad;
+      const cy = pad;
+      const cut = 16;
+
+      function chamferPath() {
+        ctx.beginPath();
+        ctx.moveTo(cx + cut, cy);
+        ctx.lineTo(cx + cardW - cut, cy);
+        ctx.lineTo(cx + cardW, cy + cut);
+        ctx.lineTo(cx + cardW, cy + ch - cut);
+        ctx.lineTo(cx + cardW - cut, cy + ch);
+        ctx.lineTo(cx + cut, cy + ch);
+        ctx.lineTo(cx, cy + ch - cut);
+        ctx.lineTo(cx, cy + cut);
+        ctx.closePath();
+      }
+
+      ctx.save();
+      ctx.shadowColor = t.shadow;
+      ctx.shadowBlur = 36;
+      ctx.shadowOffsetY = 14;
+      ctx.fillStyle = t.card;
+      chamferPath();
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = t.line;
+      ctx.lineWidth = 1;
+      chamferPath();
+      ctx.stroke();
+
+      // Top & bottom metallic rails
+      const railGrad = ctx.createLinearGradient(cx + 34, 0, cx + cardW - 34, 0);
+      railGrad.addColorStop(0, 'transparent');
+      railGrad.addColorStop(0.2, t.goldMid);
+      railGrad.addColorStop(0.5, t.goldHi);
+      railGrad.addColorStop(0.8, t.goldMid);
+      railGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = railGrad;
+      ctx.fillRect(cx + 34, cy - 1.5, cardW - 68, 3);
+      ctx.fillRect(cx + 34, cy + ch - 1.5, cardW - 68, 3);
+
+      // Four ornate corner brackets
+      drawCornerBracket(ctx, cx - 5, cy - 5, 1, 1, t.goldHi, t.goldMid, t.goldLo);
+      drawCornerBracket(ctx, cx + cardW + 5, cy - 5, -1, 1, t.goldHi, t.goldMid, t.goldLo);
+      drawCornerBracket(ctx, cx - 5, cy + ch + 5, 1, -1, t.goldHi, t.goldMid, t.goldLo);
+      drawCornerBracket(ctx, cx + cardW + 5, cy + ch + 5, -1, -1, t.goldHi, t.goldMid, t.goldLo);
+
+      const fontSans = 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+      const innerX = cx + 24;
+      const innerW = cardW - 48;
+
+      // Header row: Avatar + Identity + Theme icon inline
+      const avY = cy + 22;
+      ctx.fillStyle = t.pill;
+      ctx.strokeStyle = t.line;
+      ctx.beginPath();
+      ctx.roundRect(innerX, avY, 52, 52, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = t.ink;
+      ctx.font = `700 16px ${fontSans}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(getInitials(profile.name), innerX + 26, avY + 27);
+
+      const chipX = cx + cardW - 24 - 34;
+      ctx.fillStyle = t.pill;
+      ctx.strokeStyle = t.line;
+      ctx.beginPath();
+      ctx.roundRect(chipX, avY, 34, 34, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = t.ink;
+      ctx.font = `600 15px ${fontSans}`;
+      ctx.fillText(dark ? '\u2600' : '\u263E', chipX + 17, avY + 17);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      const textX = innerX + 65;
+      ctx.fillStyle = t.soft;
+      ctx.font = `600 10px ${fontSans}`;
+      ctx.fillText('PERSONAL PROFILE', textX, avY + 10);
+
+      ctx.fillStyle = t.ink;
+      ctx.font = `700 23px ${fontSans}`;
+      ctx.fillText(profile.name, textX, avY + 35);
+
+      ctx.fillStyle = t.muted;
+      ctx.font = `400 12.5px ${fontSans}`;
+      ctx.fillText(profile.role, textX, avY + 53);
+
+      // Bio
+      ctx.fillStyle = t.muted;
+      ctx.font = `400 13.5px ${fontSans}`;
+      let y = avY + 82;
+      for (const bioLine of profile.bio.split(/\n/)) {
+        y = drawWrappedLines(ctx, bioLine, innerX, y, innerW, 21);
+      }
+
+      // Technical skills
+      y += 13;
+      ctx.fillStyle = t.soft;
+      ctx.font = `600 10px ${fontSans}`;
+      ctx.fillText('TECHNICAL SKILLS', innerX, y);
+      y += 10;
+
+      const skills = profile.skills;
+      let sx = innerX;
+      let sy = y;
+      ctx.font = `500 11.5px ${fontSans}`;
+      for (const label of skills) {
+        const bw = ctx.measureText(label).width + 20;
+        if (sx + bw > innerX + innerW) {
+          sx = innerX;
+          sy += 34;
+        }
+        ctx.fillStyle = t.pill;
+        ctx.strokeStyle = t.line;
+        ctx.beginPath();
+        ctx.roundRect(sx, sy, bw, 27, 13.5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = t.ink;
+        ctx.fillText(label, sx + 10, sy + 17.5);
+        sx += bw + 7;
+      }
+
+      // Divider + Contact row
+      const divY = sy + 44;
+      ctx.strokeStyle = t.line;
+      ctx.beginPath();
+      ctx.moveTo(innerX, divY);
+      ctx.lineTo(innerX + innerW, divY);
+      ctx.stroke();
+
+      const contactY = divY + 26;
+      ctx.fillStyle = t.muted;
+      ctx.font = `400 12px ${fontSans}`;
+      ctx.fillText(profile.email, innerX, contactY);
+
+      ctx.font = `600 11px ${fontSans}`;
+      const btnSaveW = 66;
+      const btnCopyW = 52;
+      const btnY = divY + 12;
+      const btnSaveX = innerX + innerW - btnSaveW;
+      const btnCopyX = btnSaveX - 6 - btnCopyW;
+
+      ctx.fillStyle = t.pill;
+      ctx.strokeStyle = t.line;
+      ctx.beginPath();
+      ctx.roundRect(btnCopyX, btnY, btnCopyW, 24, 9);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.roundRect(btnSaveX, btnY, btnSaveW, 24, 9);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = t.ink;
+      ctx.textAlign = 'center';
+      ctx.fillText('Copy', btnCopyX + btnCopyW / 2, btnY + 15.5);
+      ctx.fillText('Save JPG', btnSaveX + btnSaveW / 2, btnY + 15.5);
+
+      // Recent Project bar
+      const projY = btnY + 37;
+      ctx.fillStyle = t.drawer;
+      ctx.strokeStyle = t.line;
+      ctx.beginPath();
+      ctx.roundRect(innerX, projY, innerW, 38, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = t.ink;
+      ctx.font = `600 12px ${fontSans}`;
+      ctx.fillText('Recent Project', innerX + 13, projY + 23);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = t.soft;
+      ctx.fillText('\u2304', innerX + innerW - 13, projY + 21);
+
+      const link = document.createElement('a');
+      link.download = 'Hardik_Singh_Card.jpg';
+      link.href = canvas.toDataURL('image/jpeg', 0.95);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      saveButton.querySelector('span').textContent = 'Saved!';
+      liveStatus.textContent = 'Profile card JPG downloaded.';
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveButton.querySelector('span').textContent = 'Save JPG';
+        liveStatus.textContent = '';
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
